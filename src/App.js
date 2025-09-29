@@ -93,10 +93,10 @@ function App() {
   const [imagenesExtra, setImagenesExtra] = useState([]);
 
   useEffect(() => {
-    // Cargar foto principal
+    
     obtenerFotografia(CLAVE_API).then((data) => setFotografiaDia(data));
 
-    // Cargar 3 fotos aleatorias
+  
     const fechas = generarFechasAleatorias(3);
     Promise.all(fechas.map((f) => obtenerFotografia(CLAVE_API, f))).then((data) =>
       setImagenesExtra(data)
